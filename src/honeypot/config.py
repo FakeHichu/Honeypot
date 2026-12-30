@@ -82,6 +82,27 @@ class MetricsConfig(BaseModel):
     port: int = Field(default=9090, ge=1, le=65535)
 
 
+class DashboardAuthConfig(BaseModel):
+    """Dashboard authentication configuration."""
+
+    enabled: bool = False
+    username: str = "admin"
+    password_hash: str = ""
+
+
+class DashboardConfig(BaseModel):
+    """Dashboard configuration."""
+
+    enabled: bool = True
+    # Dashboard is served on the same HTTP port under /dashboard path
+    # Set host/port only if running on separate port (not recommended)
+    host: str | None = None
+    port: int | None = None
+    auth: DashboardAuthConfig = Field(default_factory=DashboardAuthConfig)
+    session_timeout: int = Field(default=3600, ge=60)
+    auto_refresh_interval: int = Field(default=5, ge=1, le=300)
+
+
 class FakeUser(BaseModel):
     """Fake user configuration."""
 
@@ -127,6 +148,7 @@ class Config(BaseModel):
     detection: DetectionConfig = Field(default_factory=DetectionConfig)
     alerts: AlertsConfig = Field(default_factory=AlertsConfig)
     metrics: MetricsConfig = Field(default_factory=MetricsConfig)
+    dashboard: DashboardConfig = Field(default_factory=DashboardConfig)
     filesystem: FilesystemConfig = Field(default_factory=FilesystemConfig)
 
     def validate_paths(self, base_dir: Path) -> list[str]:
@@ -208,5 +230,14 @@ def validate_config(config: Config, base_dir: Path | None = None) -> list[str]:
             errors.append(f"Metrics and SSH services cannot use the same port: {config.metrics.port}")
         if config.http.enabled and config.metrics.port == config.http.port:
             errors.append(f"Metrics and HTTP services cannot use the same port: {config.metrics.port}")
+
+    # Check dashboard port conflicts (if using separate port)
+    if config.dashboard.enabled and config.dashboard.port:
+        if config.ssh.enabled and config.dashboard.port == config.ssh.port:
+            errors.append(f"Dashboard and SSH services cannot use the same port: {config.dashboard.port}")
+        if config.http.enabled and config.dashboard.port == config.http.port:
+            errors.append(f"Dashboard and HTTP services cannot use the same port: {config.dashboard.port}")
+        if config.metrics.enabled and config.dashboard.port == config.metrics.port:
+            errors.append(f"Dashboard and Metrics services cannot use the same port: {config.dashboard.port}")
 
     return errors

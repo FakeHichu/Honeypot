@@ -46,6 +46,19 @@ metrics:
   host: "127.0.0.1"
   port: 9090
 
+dashboard:
+  enabled: true
+  # Dashboard is served on the same HTTP port under /dashboard path
+  # Set host/port only if running on separate port (not recommended)
+  # host: "127.0.0.1"
+  # port: 8081
+  auth:
+    enabled: false
+    username: "admin"
+    # password_hash: ""  # bcrypt hash, generate with: python -c "import bcrypt; print(bcrypt.hashpw(b'password', bcrypt.gensalt()).decode())"
+  session_timeout: 3600
+  auto_refresh_interval: 5  # seconds
+
 filesystem:
   hostname: "webserver-prod-01"
   operating_system: "Ubuntu 22.04.3 LTS"

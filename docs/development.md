@@ -8,8 +8,8 @@ For a short introduction, see the [README](../README.md). Read the [security not
 
 ```bash
 # Clone repository
-git clone https://github.com/FakeHichu/Honepot.git
-cd Honepot
+git clone https://github.com/FakeHichu/Honeypot.git
+cd Honeypot
 
 # Create virtual environment
 python -m venv venv
@@ -229,8 +229,8 @@ All commands are parsed and handled by safe Python functions.
 ### Option 1: Dedicated VM
 ```bash
 # On a dedicated VM
-git clone https://github.com/FakeHichu/Honepot.git
-cd Honepot
+git clone https://github.com/FakeHichu/Honeypot.git
+cd Honeypot
 pip install -e .
 python -m honeypot start
 ```

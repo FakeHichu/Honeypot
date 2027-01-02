@@ -42,8 +42,8 @@ It looks out for repeated password guessing, snooping and suspicious commands, a
 You need Docker.
 
 ```bash
-git clone https://github.com/FakeHichu/Honepot.git
-cd Honepot
+git clone https://github.com/FakeHichu/Honeypot.git
+cd Honeypot
 docker build -t honeypot .
 docker run --rm -p 127.0.0.1:2222:2222 -p 127.0.0.1:8080:8080 honeypot
 ```
